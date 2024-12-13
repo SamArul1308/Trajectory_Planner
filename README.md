@@ -1,4 +1,4 @@
-# ks_Trajectory_Planner
+# ks_trajectory_planner
 
 ## Description
 The Trajectory Planner is a important component for autonomous vehicle navigation. It computes a path for the vehicle to follow based on a predefined set of waypoints and dynamically adjusts steering and speed commands to ensure smooth motion. Additionally, it incorporates obstacle detection to halt vehicle movement when necessary, ensuring safety during navigation.
