@@ -32,29 +32,32 @@ A predefined list of waypoints is used to generate a path that the vehicle will 
 
 + Callback Handling:
 
-1) Pose Callback (pose_callback):
-i) Invoked when a new pose is received on /ego_pose5.
-ii) Determines the vehicle's position relative to the path and computes the next target waypoint.
-iii) Initiates path-following if no obstacles are detected.
-2) Obstacle Status Callback (obstacle_status_callback):
-i) Triggered by updates on /obstacle_status.
-ii) Stops the vehicle if an obstacle is detected by publishing a zero-speed Ackermann command.
-iii) Resumes path-following when the obstacle is cleared.
+Pose Callback (pose_callback):
+1) Invoked when a new pose is received on /ego_pose5.
+2) Determines the vehicle's position relative to the path and computes the next target waypoint.
+3) Initiates path-following if no obstacles are detected.
+
+Obstacle Status Callback (obstacle_status_callback):
+1) Triggered by updates on /obstacle_status.
+2) Stops the vehicle if an obstacle is detected by publishing a zero-speed Ackermann command.
+3) Resumes path-following when the obstacle is cleared.
 
 + Path Following:
 
-1)The node computes the closest waypoint to the vehicle’s current position and sets it as the target waypoint.
-2) It calculates: 
-i) Steering Angle: Based on the relative angle between the vehicle’s heading and the target waypoint.
-ii) Speed: Adjusted dynamically based on the steering angle to ensure safe turns.
-3) Publishes the computed Ackermann drive commands to move the vehicle towards the target waypoint.
+The node computes the closest waypoint to the vehicle’s current position and sets it as the target waypoint.
+It calculates: 
+1) Steering Angle: Based on the relative angle between the vehicle’s heading and the target waypoint.
+2) Speed: Adjusted dynamically based on the steering angle to ensure safe turns.
+Publishes the computed Ackermann drive commands to move the vehicle towards the target waypoint.
 
 + Safety Measures:
-1) If an obstacle is detected, the node immediately halts the vehicle by publishing a zero-speed command.
-2) Ensures the vehicle stays stationary until the obstacle is cleared.
+
+If an obstacle is detected, the node immediately halts the vehicle by publishing a zero-speed command.
+Ensures the vehicle stays stationary until the obstacle is cleared.
 
 + Node Lifecycle Management:
-1) The main function initializes the ROS 2 environment, creates and spins the Trajectory Planner node to handle incoming messages, and ensures graceful shutdown upon termination.
+
+The main function initializes the ROS 2 environment, creates and spins the Trajectory Planner node to handle incoming messages, and ensures graceful shutdown upon termination.
 
 
 ## Output
