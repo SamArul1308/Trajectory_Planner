@@ -70,6 +70,6 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 ## Block Diagram
 
 <div align="center">
-    <img src="images/BloackDiagramTP.png" width=800 height=400>
+    <img src="images/BloackDiagramTP.png" width=1200 height=300>
 </div>
 
