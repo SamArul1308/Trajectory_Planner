@@ -3,6 +3,17 @@
 ## Description
 The Trajectory Planner is a important component for autonomous vehicle navigation. It computes a path for the vehicle to follow based on a predefined set of waypoints and dynamically adjusts steering and speed commands to ensure smooth motion. Additionally, it incorporates obstacle detection to halt vehicle movement when necessary, ensuring safety during navigation.
 
+##  Criteria 6: Host vehicle is able to drive on curved lanes
+### User Story  M5.6.1 : Navigation on Curved Lanes
+As the trajectory planning component of the host vehicle,
+I want the vehicle to navigate curved lanes by following a predefined set of waypoints,so that the host vehicle can travel along curved paths.
+
+### Acceptance Criteria:
+1. [x] The trajectory planning component must generate a path from a predefined list of hardcoded waypoints.
+2. [x] The system must accurately identify the current position of the vehicle using the /ego_pose5 topic and map it to the nearest waypoint.
+3. [x] The trajectory planner must compute and publish Ackermann steering commands (/ackermann_drive) based on the next waypoint in the path.
+
+
 ## Author
 
 Nauman Maqsood | Rochan Kumar
