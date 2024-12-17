@@ -95,10 +95,11 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 + The next step involves cloning the necessary repositories into your workspace. This includes the ks_Trajectory_Planner repository, v2x repository, the ks_msgs repository, and the ks_v2x_receiver repository. Execute the following commands to accomplish this:
 
 ```
-       git.hs-coburg.de/KickStart/Ks_Trajectory_Planner.git
+       git clone https://git.hs-coburg.de/KickStart/Ks_Trajectory_Planner.git
        git clone https://git.hs-coburg.de/Autonomous_Driving/v2x.git
        git clone https://git.hs-coburg.de/KickStart/ks_msgs.git
        git clone https://git.hs-coburg.de/KickStart/ks_v2x_receiver.git
+       git clone https://git.hs-coburg.de/KickStart/ks_loc.git
 ```
 + Once the packages have been cloned into the workspace, the next step is to build and source the workspace. This can be done by executing the following commands:
 
@@ -110,6 +111,7 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 + In the terminal we will run the following command to run the file, which publish the ego_pose5, and obstacle_status.
 ```
       ros2 run ks_test_planner trajectory_planner
+      ros2 run ks_loc ks_loc
 ```
 
 # Rqt Node Graph
