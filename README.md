@@ -84,3 +84,11 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
     <img src="images/BloackDiagramTP.png" width=1200 height=300>
 </div>
 
+# Installation
+
++ To begin setting up the ROS 2 environment, it is essential to ensure that the package lists on your system are up to date. This can be accomplished by executing the following commands.
+
+```
+      sudo apt update
+      cd ros2_ws
+```
