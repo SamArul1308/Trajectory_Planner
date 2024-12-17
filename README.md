@@ -124,3 +124,9 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 <div align="center">
     <img src="images/nodegraph.png" width=800 height=400>
 </div>
+
+# Test Case Results
+
+<div align="center">
+    <img src="images/TestCaseResults.png" width=800 height=200>
+</div>
