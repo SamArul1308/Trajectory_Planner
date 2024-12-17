@@ -121,3 +121,6 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 ```
     rqt
 ```
+<div align="center">
+    <img src="images/nodegraph.png" width=800 height=400>
+</div>
