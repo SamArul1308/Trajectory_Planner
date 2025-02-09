@@ -30,9 +30,9 @@ def generate_launch_description():
     )
 
     trajectory_lv_node = Node(
-        package='ks_test_planner',
-        executable='trajectory_planner',
-        name='trajectory_planner',
+        package='ks_trajectory_planner',
+        executable='trajectory_loop',
+        name='trajectory_loop',
         output='screen'
     )
 
@@ -51,4 +51,3 @@ def generate_launch_description():
         trajectory_lv_node,
         ackermann_to_pcan_node,
     ])
-
