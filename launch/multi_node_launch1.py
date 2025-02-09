@@ -13,11 +13,27 @@ def generate_launch_description():
         'ks_v2x_receiver_launch.py'
     )
 
+
     # Nodes and included launch files
     obstacle_detector_node = Node(
         package='ks_obstacle_detection',
         executable='obstacle_detector',
         name='obstacle_detector',
+        output='screen'
+    )
+    
+    platoon_planner_node = Node(
+        package='ks_platoon_planner',
+        executable='platoon_planner',
+        name='platoon_planner',
+        output='screen'
+    )
+    
+    
+    traffic_light_responder_node = Node(
+        package='ks_traffic_light_responder',
+        executable='responder',
+        name='responder',
         output='screen'
     )
 
@@ -27,6 +43,7 @@ def generate_launch_description():
         name='ydlidar_node',
         output='screen'
     )
+    
 
     ks_v2x_receiver_launch = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(ks_v2x_receiver_launch_file)
@@ -40,9 +57,9 @@ def generate_launch_description():
     )
 
     trajectory_lv_node = Node(
-        package='ks_test_planner',
-        executable='trajectory_lv',
-        name='trajectory_lv',
+        package='ks_trajectory_planner',
+        executable='trajectory_left',
+        name='trajectory_left',
         output='screen'
     )
 
@@ -57,9 +74,10 @@ def generate_launch_description():
     return LaunchDescription([
         obstacle_detector_node,
         ydlidar_node,
+        traffic_light_responder_node,
         ks_v2x_receiver_launch,
         ks_loc_node,
         trajectory_lv_node,
         ackermann_to_pcan_node,
+        platoon_planner_node,
     ])
-
