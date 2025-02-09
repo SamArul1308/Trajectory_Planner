@@ -222,7 +222,7 @@ class TrajectoryPlanner(Node):
             self.get_logger().info("Ignoring speed computation due to invalid state.")
             return 0.0
 
-        max_speed = 0.25  # m/s
+        max_speed = 0.30  # m/s
         min_speed = 0.20  # m/s
         # Reduce speed for sharper turns.
         speed = max_speed - (abs(steering_angle) / 40) * (max_speed - min_speed)
