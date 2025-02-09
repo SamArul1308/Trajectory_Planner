@@ -12,6 +12,15 @@ I want the vehicle to navigate curved lanes by following a predefined set of way
 1. [x] The trajectory planning component must generate a path from a predefined list of hardcoded waypoints.
 2. [x] The system must accurately identify the current position of the vehicle using the /ego_pose5 topic and map it to the nearest waypoint.
 3. [x] The trajectory planner must compute and publish Ackermann steering commands (/ackermann_drive) based on the next waypoint in the path.
++
+## Module 6: 
+### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
+
+### Acceptance Criteria:
+
+1. [x] The system tracks the lead vehicle's position using the /other_vehicle_pose topic.The system updates the target waypoint based on the lead vehicle's position.
+2. [x] If no updates from the lead vehicle are received for more than 1 second, the follower vehicle stops.
+3. [x] The system logs updates on the lead vehicle's position for monitoring and debugging.
 
 
 ## Author
@@ -26,6 +35,7 @@ Nauman Maqsood | Rochan Kumar
 |-----------------|------------------------------|---------------------------------------------------------------------------------|
 |/ego_pose5       | geometry_msgs/msg/PoseStamped| Provides the current position and orientation of the vehicle.|
 |/obstacle_status | std_msgs/msg/Int8            | Indicates the presence of obstacles near the vehicle. (1: Obstacle, 0: No Obstacle) |
+|/other_vehicle_pose | /geometry_msgs/PoseStamped.msg |Provides the postion of other vehicle in local coordinates. |
 
 
 ## Processing
@@ -35,6 +45,7 @@ Nauman Maqsood | Rochan Kumar
 The Trajectory Planner node initializes, setting up publishers and subscribers for key topics: 
 1) Subscribes to /ego_pose5 to receive the current pose of the vehicle.
 2) Subscribes to /obstacle_status to monitor obstacle detection status.
+3) Subscribes to /other_vehicle_pose to receive the position of other vehicles in local coordinates.
 3) Publishes Ackermann drive commands to /ackermann_drive.
 
 + Path Generation:
