@@ -40,47 +40,78 @@ Nauman Maqsood | Rochan Kumar
 
 ## Processing
 
-+ Node Initialization:
+### Node Initialization:
 
 The Trajectory Planner node initializes, setting up publishers and subscribers for key topics: 
-1) Subscribes to /ego_pose5 to receive the current pose of the vehicle.
-2) Subscribes to /obstacle_status to monitor obstacle detection status.
-3) Subscribes to /other_vehicle_pose to receive the position of other vehicles in local coordinates.
-3) Publishes Ackermann drive commands to /ackermann_drive.
 
-+ Path Generation:
+#### Subscribers:
 
-A predefined list of waypoints is used to generate a path that the vehicle will follow. Each waypoint is represented as a PoseStamped message.
+1. [x] /ego_pose5 to receive the current pose of the  follower vehicle.
+2. [x] /obstacle_status to monitors obstacle detection status.
+3. [x] /other_vehicle_pose to receive the position of other vehicles in local coordinates.
+4. [x] /current_state to tracks the current operational state of the vehicle (e.g., autonomous mode, manual driven).
+5. [x] /path_type to determines which predefined path (left, straight, right, or manual) the vehicle should follow.
 
-+ Callback Handling:
+#### Publisher
+
+1. [x] /ackermann_drive Sends computed steering and speed commands to control the vehicle
+
+#### Path Generation:
+
+The node dynamically generates a trajectory based on predefined waypoints, selecting one of the following modes based on the /path_type input:
+
+1. [x] Left Path (0)
+2. [x] Straight (1)
+3. [x] Right Path (2)
+4. [x] Manual Drive (3)
+
+Each waypoint is stored as a PoseStamped message, and the path is re-generated when the path_type changes.
+
+#### Callback Handling:
 
 Pose Callback (pose_callback):
-1) Invoked when a new pose is received on /ego_pose5.
-2) Determines the vehicle's position relative to the path and computes the next target waypoint.
-3) Initiates path-following if no obstacles are detected.
+1. [x] Triggered when a new pose update is received from /ego_pose5.
+2. [X] Determines the vehicle's position relative to the path and computes the next target waypoint.
+3. [X] Ignores updates if the vehicle is not in an appropriate state.
 
 Obstacle Status Callback (obstacle_status_callback):
-1) Triggered by updates on /obstacle_status.
-2) Stops the vehicle if an obstacle is detected by publishing a zero-speed Ackermann command.
-3) Resumes path-following when the obstacle is cleared.
+1. [X] If an obstacle is detected (msg.data == 1), it immediately stops the vehicle by publishing a zero-speed command.
+2. [X] If no obstacle is detected, it resumes normal trajectory planning.
 
-+ Path Following:
+Other Vehicle Pose Callback (other_vehicle_pose_callback):
+1. [X] Updates the vehicle's target waypoint based on the closest predefined point to the detected other vehicle's position.
+2. [X] Updates a timestamp to track how recently /other_vehicle_pose was updated.
 
-The node computes the closest waypoint to the vehicle’s current position and sets it as the target waypoint.
-It calculates: 
-1) Steering Angle: Based on the relative angle between the vehicle’s heading and the target waypoint.
-2) Speed: Adjusted dynamically based on the steering angle to ensure safe turns.
-Publishes the computed Ackermann drive commands to move the vehicle towards the target waypoint.
+State Callback (state_callback):
+1. [X] Updates the internal state (current_state) of the vehicle.
+2. [X] Ensures trajectory updates only happen when in Platoon_Moving_Autonomous mode.
 
-+ Safety Measures:
+Path Type Callback (path_type_callback):
+1. [X] Updates the path type (path_type) and regenerates the trajectory accordingly.
 
-If an obstacle is detected, the node immediately halts the vehicle by publishing a zero-speed command.
-Ensures the vehicle stays stationary until the obstacle is cleared.
+#### Path Following:
 
-+ Node Lifecycle Management:
+1. [X] The vehicle determines the closest waypoint on the path and follows it.
+2. [X] If /other_vehicle_pose has not been updated in more than 30 seconds, the vehicle stops as a safety measure.
+
+Steering Angle Computation:
+1.[X] Calculates the heading difference between the vehicle’s orientation and the target waypoint.
+2.[X] Clamps the steering angle to ±45°.
+
+Speed Control
+1. [X] Adjusts speed dynamically based on the steering angle.
+2. [X] Limits speed between 0.20 m/s and 0.25 m/s for safe navigation.
+
+
+Safety Measures:
+1. [X] The vehicle immediately stops upon obstacle detection.
+2. [X] Ignores trajectory updates if the vehicle is not in Platoon_Moving_Autonomous mode.
+3. [X] Monitors /other_vehicle_pose updates and halts movement if updates stop.
+
+
+#### Node Lifecycle Management:
 
 The main function initializes the ROS 2 environment, creates and spins the Trajectory Planner node to handle incoming messages, and ensures graceful shutdown upon termination.
-
 
 ## Output
 
