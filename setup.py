@@ -25,8 +25,9 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'trajectory_planner = ks_test_planner.test:main',
-            'trajectory_lv = ks_test_planner.test1:main',
+            'trajectory_planner = ks_trajectory_planner.trajectory_planner:main',
+            'trajectory_loop = ks_trajectory_planner.test:main',
+            'trajectory_left = ks_trajectory_planner.test1:main',
         ],
     },
 )
