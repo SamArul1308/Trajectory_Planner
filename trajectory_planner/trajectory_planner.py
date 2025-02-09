@@ -27,16 +27,16 @@ class TrajectoryPlanner(Node):
         # Internal state
         self.current_pose = None
         self.other_vehicle_pose = None
-        self.path = self.generate_path()  # Generate the path with nodes
-        self.current_target_index = None  # Will be set once using the follower's pose
-        self.goal_target_index = None     # Set via lead vehicle updates (one waypoint behind lead)
+        self.path = self.generate_path()  # Generate the waypoint loop
+        self.current_target_index = None  # Will be set once based on the follower's initial pose
+        self.goal_target_index = None     # Set as the lead vehicle's closest waypoint
         self.obstacle_detected = False
         self.last_other_vehicle_update = time.time()  # Timestamp of last /other_vehicle_pose update
 
     def path_type_callback(self, msg):
         self.path_type = msg.data
         self.get_logger().info(f"Received path type: {self.path_type}")
-        self.path = self.generate_path()  # Regenerate the path based on the new path type
+        self.path = self.generate_path()  # Regenerate path based on the new path type
 
     def state_callback(self, msg):
         self.current_state = msg.data
@@ -75,11 +75,10 @@ class TrajectoryPlanner(Node):
         self.other_vehicle_pose = msg.pose
         self.last_other_vehicle_update = time.time()  # Update timestamp
 
-        # Compute the lead vehicle's closest waypoint and then set the goal waypoint as one behind it.
+        # Compute the lead vehicle's closest waypoint and set it as the goal.
         lead_closest_index = self.get_closest_point_index(self.other_vehicle_pose.position)
         if self.path:
-            # Here the goal is defined as one index behind the lead's closest point.
-            self.goal_target_index = (lead_closest_index - 1) % len(self.path)
+            self.goal_target_index = lead_closest_index
             self.get_logger().info(
                 f"Lead vehicle closest index: {lead_closest_index}, "
                 f"Goal waypoint index set to: {self.goal_target_index}"
@@ -143,19 +142,23 @@ class TrajectoryPlanner(Node):
             self.publish_stop()
             return
 
-        # Use the follower's current target (sequential waypoint) for drive commands.
+        # Get the current sequential target waypoint.
         target_pose = self.path[self.current_target_index].pose
 
-        # Determine the goal waypoint, if set.
-        goal_index = self.goal_target_index if self.goal_target_index is not None else None
-        goal_pose = self.path[goal_index].pose if goal_index is not None else None
+        # If a lead vehicle waypoint (goal) is set, check if it is closer than the sequential target.
+        if self.goal_target_index is not None:
+            goal_pose = self.path[self.goal_target_index].pose
+            dist_seq = self.euclidean_distance(self.current_pose.position, target_pose.position)
+            dist_goal = self.euclidean_distance(self.current_pose.position, goal_pose.position)
+            if dist_goal < dist_seq:
+                self.get_logger().info("Lead vehicle waypoint is closer than sequential target; overriding target.")
+                target_pose = goal_pose
+                self.current_target_index = self.goal_target_index  # Force target to be the lead's waypoint
 
-        # Log current position, target, and goal (if available).
-        if goal_pose is not None:
             self.get_logger().info(
                 f"Follower Position: ({self.current_pose.position.x:.2f}, {self.current_pose.position.y:.2f}), "
                 f"Next Waypoint: ({target_pose.position.x:.2f}, {target_pose.position.y:.2f}), "
-                f"Goal Waypoint: ({goal_pose.position.x:.2f}, {goal_pose.position.y:.2f})"
+                f"Goal Waypoint (Lead): ({goal_pose.position.x:.2f}, {goal_pose.position.y:.2f})"
             )
         else:
             self.get_logger().info(
@@ -163,21 +166,21 @@ class TrajectoryPlanner(Node):
                 f"Next Waypoint: ({target_pose.position.x:.2f}, {target_pose.position.y:.2f})"
             )
 
-        # Check if the follower has reached the current target waypoint (within 0.5m).
+        # If the follower is within 0.5 m of the target waypoint...
         if self.euclidean_distance(self.current_pose.position, target_pose.position) < 0.5:
-            self.get_logger().info(f"Reached waypoint index: {self.current_target_index}")
-            # If this reached waypoint is the goal, stop.
-            if goal_index is not None and self.current_target_index == goal_index:
-                self.get_logger().info("Reached goal waypoint. Stopping.")
+            # If this target is the lead vehicle's waypoint, then stop.
+            if self.goal_target_index is not None and self.current_target_index == self.goal_target_index:
+                self.get_logger().info("Reached lead vehicle waypoint within 0.5m. Stopping.")
                 self.publish_stop()
                 return
             else:
-                # Otherwise, move to the next waypoint in the sequence.
+                self.get_logger().info(f"Reached waypoint index: {self.current_target_index}")
+                # Otherwise, proceed to the next waypoint in the sequence.
                 self.current_target_index = (self.current_target_index + 1) % len(self.path)
                 self.get_logger().info(f"New target waypoint index: {self.current_target_index}")
                 target_pose = self.path[self.current_target_index].pose
 
-        # Compute steering and speed toward the current target waypoint.
+        # Compute steering angle and speed toward the target waypoint.
         steering_angle = self.compute_steering_angle(target_pose.position)
         speed = self.compute_speed(steering_angle)
         self.get_logger().info(f"Steering angle: {steering_angle:.2f}, Speed: {speed:.2f}")
@@ -212,7 +215,7 @@ class TrajectoryPlanner(Node):
         steering_angle = math.degrees(target_angle - yaw)
         # Normalize to [-180, 180]
         steering_angle = (steering_angle + 180) % 360 - 180
-        return max(-45, min(45, steering_angle))  # Clamp to steering limits
+        return max(-45, min(45, steering_angle))  # Clamp steering angle
 
     def compute_speed(self, steering_angle):
         if self.current_state not in ["Platoon_Moving_Autonomous"]:
@@ -221,7 +224,7 @@ class TrajectoryPlanner(Node):
 
         max_speed = 0.25  # m/s
         min_speed = 0.20  # m/s
-        # Reduce speed on sharp turns.
+        # Reduce speed for sharper turns.
         speed = max_speed - (abs(steering_angle) / 40) * (max_speed - min_speed)
         return speed
 
