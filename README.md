@@ -12,7 +12,7 @@ I want the vehicle to navigate curved lanes by following a predefined set of way
 1. [x] The trajectory planning component must generate a path from a predefined list of hardcoded waypoints.
 2. [x] The system must accurately identify the current position of the vehicle using the /ego_pose5 topic and map it to the nearest waypoint.
 3. [x] The trajectory planner must compute and publish Ackermann steering commands (/ackermann_drive) based on the next waypoint in the path.
-+
+
 ## Module 6: 
 ### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
 
