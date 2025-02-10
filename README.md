@@ -97,10 +97,10 @@ Path Type Callback (path_type_callback):
 2. [X] If /other_vehicle_pose has not been updated in more than 30 seconds, the vehicle stops as a safety measure.
 
 Steering Angle Computation:
-1.[X] Calculates the heading difference between the vehicle’s orientation and the target waypoint.
-2.[X] Clamps the steering angle to ±45°.
+1. [X] Calculates the heading difference between the vehicles orientation and the target waypoint.
+2. [X] Clamps the steering angle to ±45°.
 
-Speed Control
+Speed Control:
 1. [X] Adjusts speed dynamically based on the steering angle.
 2. [X] Limits speed between 0.20 m/s and 0.25 m/s for safe navigation.
 
