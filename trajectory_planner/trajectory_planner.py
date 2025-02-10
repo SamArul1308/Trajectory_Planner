@@ -22,7 +22,7 @@ class TrajectoryPlanner(Node):
         self.create_subscription(Int8, '/obstacle_status', self.obstacle_status_callback, 10)
         self.create_subscription(PoseStamped, '/other_vehicle_pose', self.other_vehicle_pose_callback, 10)
         self.create_subscription(String, '/current_state', self.state_callback, 10)
-        self.create_subscription(Int8, '/path_type', self.path_type_callback, 10)
+        self.create_subscription(Int8, '/selected_path', self.path_type_callback, 10)
 
         # Internal state
         self.current_pose = None
