@@ -98,6 +98,7 @@ class TrajectoryPlanner(Node):
                 (5.3178, 0.5808), (4.4358, 0.5516), (3.2734, 0.4999), (1.9559, 0.4708), (1.0804, 0.7332),
                 (0.8101, 1.3195), (0.6831, 2.2638)
             ]
+            # Added new path (straight and right) based on the user story M6.6
         elif self.path_type == 1:  # Straight
             positions = [
                 (0.5274, 3.2471), (0.524, 3.8137), (0.5187, 4.4618), (0.4844, 5.3248), (0.5305, 6.1266),
