@@ -52,7 +52,7 @@ The Trajectory Planner node initializes, setting up publishers and subscribers f
 2. [x] /obstacle_status to monitors obstacle detection status.
 3. [x] /other_vehicle_pose to receive the position of other vehicles in local coordinates.
 4. [x] /current_state to tracks the current operational state of the vehicle (e.g., autonomous mode, manual driven).
-5. [x] /path_type to determines which predefined path (left, straight, right, or manual) the vehicle should follow.
+5. [x] /selected_path to determines which predefined path (left, straight, right, or manual) the vehicle should follow.
 
 #### Publisher
 
@@ -136,14 +136,16 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
       sudo apt update
       cd ros2_ws
 ```
-+ The next step involves cloning the necessary repositories into your workspace. This includes the ks_Trajectory_Planner repository, v2x repository, the ks_msgs repository, and the ks_v2x_receiver repository. Execute the following commands to accomplish this:
++ The next step involves cloning the necessary repositories into your workspace. This includes the ks_Trajectory_Planner, v2x, ks_msgs, ks_v2x_receiver,lv_cam, ks_loc and lv_loc repositories.  Execute the following commands to accomplish this:
 
 ```
        git clone https://git.hs-coburg.de/KickStart/Ks_Trajectory_Planner.git
        git clone https://git.hs-coburg.de/Autonomous_Driving/v2x.git
        git clone https://git.hs-coburg.de/KickStart/ks_msgs.git
        git clone https://git.hs-coburg.de/KickStart/ks_v2x_receiver.git
+       git clone https://git.hs-coburg.de/KickStart/lv_cam.git
        git clone https://git.hs-coburg.de/KickStart/ks_loc.git
+       git clone https://git.hs-coburg.de/KickStart/lv_loc.git
 ```
 + Once the packages have been cloned into the workspace, the next step is to build and source the workspace. This can be done by executing the following commands:
 
@@ -152,10 +154,22 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
       source install/setup.bash
 ```
 
-+ In the terminal we will run the following command to run the file, which publish the ego_pose5, and obstacle_status.
++ In the terminal we will run the following command to run the nodes.
 ```
-      ros2 run ks_test_planner trajectory_planner
-      ros2 run ks_loc ks_loc
+      ros2 launch ks_trajectory_planner multi_node_launch2.py
+      ros2 run lv_cam v2xcam
+      ros2 run lv_loc lv_loc
+
+```
+
++ Now to follow the movement of lead vehicle based on the direction where it is going left, straight and right. Following command will be run in new terminal:
+
+```
+      ros2 topic pub /selected_path std_msg/Int8 "data:0"        # To follow the lead vehile in left direction
+      ros2 topic pub /selected_path std_msg/Int8 "data:1"        # To follow the lead vehile in straight direction
+      ros2 topic pub /selected_path std_msg/Int8 "data:2"        # To follow the lead vehile in right direction
+      ros2 topic pub /selected_path std_msg/Int8 "data:3"        # For manual Driven
+
 ```
 
 # Rqt Node Graph
