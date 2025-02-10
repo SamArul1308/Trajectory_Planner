@@ -122,11 +122,18 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 |/ackermann_drive | ackermann_msgs/msg/AckermannDrive| Commands for steering angle and speed to control the vehicle’s motion.|
 
 
-## Block Diagram
+## Block Diagram (Old)
 
 <div align="center">
     <img src="images/BloackDiagramTP.png" width=1200 height=300>
 </div>
+
+## Block Diagram (New)
+
+<div align="center">
+    <img src="images/BlockDiagramTP(New).png" width=1200 height=500>
+</div>
+
 
 # Installation
 
@@ -186,5 +193,5 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
 # Test Case Results
 
 <div align="center">
-    <img src="images/TestCaseResults.png" width=800 height=200>
+    <img src="images/TestCaseResults.png" width=1200 height=500>
 </div>
