@@ -36,6 +36,8 @@ Nauman Maqsood | Rochan Kumar
 |/ego_pose5       | geometry_msgs/msg/PoseStamped| Provides the current position and orientation of the vehicle.|
 |/obstacle_status | std_msgs/msg/Int8            | Indicates the presence of obstacles near the vehicle. (1: Obstacle, 0: No Obstacle) |
 |/other_vehicle_pose | /geometry_msgs/PoseStamped.msg |Provides the postion of other vehicle in local coordinates. |
+|/current_state  | std_msgs/msg/String | Receives the current state of the vehicle (e.g., "Platoon_Moving_Autonomous") |
+|/selected_path  | std_msgs/msg/Int8 | Receives the selected path type (0 = Left, 1 = Straight, 2 = Right, 3 = Manual Drive) |
 
 
 ## Processing
