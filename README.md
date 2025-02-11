@@ -216,5 +216,5 @@ python3 -m pytest --cov=ks_trajectory_planner --cov-report html:./test/reports/h
 # Test Case Results
 
 <div align="center">
-    <img src="images/TestCaseResults.png" width=1200 height=500>
+    <img src="images/TestCaseResultsUpdated.png" width=1200 height=500>
 </div>
