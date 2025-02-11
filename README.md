@@ -14,8 +14,19 @@ I want the vehicle to navigate curved lanes by following a predefined set of way
 3. [x] The trajectory planner must compute and publish Ackermann steering commands (/ackermann_drive) based on the next waypoint in the path.
 
 ## Module 6: 
-### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
 
+### User Story M6.3: The Follower Vehicle follows predefined route
+As a developer, I want the follower vehicle to follow the lead vehicle along predefined routes, so that it stays on the designated road and avoids obstacles.
+#### Rochan Kumar Saravanakannan
+### Acceptance Criteria:
+1. [x] Path Following: The vehicle follows a predefined path using waypoints instead of heading directly to the lead vehicle.
+2. [x] Waypoint Tracking: The system assigns the closest waypoint to the follower and updates it dynamically.
+3. [x] Lead Vehicle Handling: The vehicle stops within 0.5m of the lead vehicle’s waypoint.
+4. [x] Obstacle Detection: The vehicle stops if an obstacle is detected within 0.65m based on sensor data.
+
+### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
+As the follower vehicle, I want to coordinate with the lead vehicle position by following its left, right, and straight movements, so that I can maintain a safe distance and stay aligned with the lead vehicle's trajectory.
+#### Nauman Maqsood
 ### Acceptance Criteria:
 
 1. [x] The system tracks the lead vehicle's position using the /other_vehicle_pose topic.The system updates the target waypoint based on the lead vehicle's position.
@@ -102,7 +113,7 @@ Steering Angle Computation:
 
 Speed Control:
 1. [X] Adjusts speed dynamically based on the steering angle.
-2. [X] Limits speed between 0.20 m/s and 0.25 m/s for safe navigation.
+2. [X] Limits speed between 0.20 m/s and 0.30 m/s for safe navigation.
 
 
 Safety Measures:
