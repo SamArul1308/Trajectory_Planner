@@ -1,4 +1,4 @@
-# ks_Trajectory_Planner
+# ks_trajectory_planner
 
 ## Description
 The Trajectory Planner is a important component for autonomous vehicle navigation. It computes a path for the vehicle to follow based on a predefined set of waypoints and dynamically adjusts steering and speed commands to ensure smooth motion. Additionally, it incorporates obstacle detection to halt vehicle movement when necessary, ensuring safety during navigation.
@@ -36,7 +36,7 @@ As the follower vehicle, I want to coordinate with the lead vehicle position by 
 
 ## Author
 
-Nauman Maqsood | Rochan Kumar
+Nauman Maqsood | Rochan Kumar Saravanakannan
 
 # Component Interface
 
@@ -189,6 +189,18 @@ The main function initializes the ROS 2 environment, creates and spins the Traje
       ros2 topic pub /selected_path std_msg/Int8 "data:3"        # For manual Driven
 
 ```
+# Test Cases
+The following test cases are designed to validate the functionality of the object detection component. By running the test script, it can be ensured that the component behaves as expected under different scenarios. These tests ensure robust and accurate performance of the trajectory planner system under various operating conditions.
+
+For checking the test cases, run the code below
+```
+python -m pytest -v test/TP_test.py
+```
+For test and coverage report to be included
+```
+python3 -m pytest --cov=ks_trajectory_planner --cov-report html:./test/reports/html_cov        --cov-report xml:./test/reports/coverage.xml        --html=./test/reports/test_report.html --self-contained-html -v test/TP_test.py
+```
+
 
 # Rqt Node Graph
 
