@@ -22,7 +22,6 @@ As a developer, I want the follower vehicle to follow the lead vehicle along pr
 1. [x] Path Following: The vehicle follows a predefined path using waypoints instead of heading directly to the lead vehicle.
 2. [x] Waypoint Tracking: The system assigns the closest waypoint to the follower and updates it dynamically.
 3. [x] Lead Vehicle Handling: The vehicle stops within 0.5m of the lead vehicle’s waypoint.
-4. [x] Obstacle Detection: The vehicle stops if an obstacle is detected within 0.65m based on sensor data.
 
 ### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
 As the follower vehicle, I want to coordinate with the lead vehicle position by following its left, right, and straight movements, so that I can maintain a safe distance and stay aligned with the lead vehicle's trajectory.
