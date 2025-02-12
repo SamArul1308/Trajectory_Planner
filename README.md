@@ -209,7 +209,7 @@ python3 -m pytest --cov=ks_trajectory_planner --cov-report html:./test/reports/h
     rqt
 ```
 <div align="center">
-    <img src="images/nodegraph.png" width=800 height=400>
+    <img src="images/UpdatedNodeGraph.png" width=800 height=400>
 </div>
 
 # Test Case Results
