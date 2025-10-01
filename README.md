@@ -25,7 +25,7 @@ As a developer, I want the follower vehicle to follow the lead vehicle along pr
 
 ### User Story  M6.6 : Lead Vehicle Coordination based on left, right and straight movement
 As the follower vehicle, I want to coordinate with the lead vehicle position by following its left, right, and straight movements, so that I can maintain a safe distance and stay aligned with the lead vehicle's trajectory.
-#### Nauman Maqsood
+#### Sam Schwartz Arul Agastus
 ### Acceptance Criteria:
 
 1. [x] The system tracks the lead vehicle's position using the /other_vehicle_pose topic.The system updates the target waypoint based on the lead vehicle's position.
@@ -35,7 +35,7 @@ As the follower vehicle, I want to coordinate with the lead vehicle position by 
 
 ## Author
 
-Nauman Maqsood | Rochan Kumar Saravanakannan
+Sam Schwartz Arul Agastus | Rochan Kumar Saravanakannan
 
 # Component Interface
 
